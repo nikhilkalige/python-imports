@@ -10,12 +10,11 @@
   outputs = { self, nixpkgs, fenix, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
-        name = "aoc";
+        name = "imports";
 
         pkgs = import nixpkgs { inherit system; };
 
-        fenixPkgs = fenix.packages.${system};
-        rustChannel = fenixPkgs.complete;
+        rustChannel = fenix.packages.${system}.stable;
         rustToolchain = rustChannel.withComponents [
           "cargo"
           "rustc"
@@ -24,14 +23,22 @@
           "rustfmt"
           "clippy"
         ];
+
+        f = with fenix.packages.${system}; combine [
+          # stable toolchain so host + wasm32 stdlib share the same rustc version
+          rustToolchain
+          targets.wasm32-unknown-unknown.stable.rust-std
+        ];
+
+
       in
       rec {
         # nix develop
         devShell = pkgs.mkShell {
           PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
-
-          nativeBuildInputs = with pkgs; [
-            rustToolchain
+          packages = with pkgs; [
+            f
+            trunk
           ];
         };
       });

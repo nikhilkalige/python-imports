@@ -3,3 +3,4 @@
 mod app;
 pub use app::TemplateApp;
 pub mod import_tree;
+pub mod tree_view;

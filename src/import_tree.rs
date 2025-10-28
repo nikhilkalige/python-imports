@@ -1,4 +1,4 @@
-use std::{fmt, str::FromStr};
+use std::{fmt, fmt::Display, str::FromStr};
 
 /// A node in the Python import timing hierarchy.
 #[derive(Debug, Clone, PartialEq)]
@@ -7,6 +7,16 @@ pub struct ImportNode {
     pub self_time_us: u64,
     pub cumulative_time_us: u64,
     pub children: Vec<ImportNode>,
+}
+
+impl Display for ImportNode {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "Name: {}, Time: {} us, Cumulative: {} us",
+            self.name, self.self_time_us, self.cumulative_time_us
+        )
+    }
 }
 
 impl ImportNode {

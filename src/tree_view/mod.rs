@@ -2,7 +2,7 @@ use crate::import_tree::ImportTree;
 use egui::Ui;
 
 pub mod hierarchy;
-pub mod tree;
+pub mod treemap;
 
 #[derive(Copy, Clone, PartialEq, Eq)]
 pub enum ViewMode {
@@ -26,7 +26,7 @@ pub fn view_selector(ui: &mut Ui, view_mode: &mut ViewMode) {
 
 pub fn show(ui: &mut Ui, tree: &ImportTree, view_mode: ViewMode) {
     match view_mode {
-        ViewMode::Treemap => tree::show_treemap(ui, tree),
+        ViewMode::Treemap => treemap::show_treemap(ui, tree),
         ViewMode::Hierarchy => hierarchy::show_hierarchy(ui, tree),
     }
 }
